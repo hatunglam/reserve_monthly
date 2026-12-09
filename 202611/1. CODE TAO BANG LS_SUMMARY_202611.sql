@@ -237,7 +237,7 @@ commit;--0
 
 update ls_summary_202611 a set a.ins_age = (select b.ins_age from admin_act.ls_bvl_inf_202610 b where a.policy_code = b.policy_code and a.item_id = b.item_id) where a.ins_age is null and a.risk_status = 'Inforce';
 commit;--0
-update ls_summary_202611 a set a.ins_age = admin_act.age_cal(a.ins_dob, TO_DATE('31102026', 'ddmmyyyy'),'NEAREST') where a.ins_age is null and a.risk_status = 'Inforce';
+update ls_summary_202611 a set a.ins_age = admin_act.age_cal(a.ins_dob, TO_DATE('30112026', 'ddmmyyyy'),'NEAREST') where a.ins_age is null and a.risk_status = 'Inforce';
 commit;--0
 
 -- cap nhat lai prem_term cho san pham NH01 dong phi 1 lan
@@ -1119,11 +1119,11 @@ commit;
 
 ---- cap nhat total_prem_paid sai do phan bo phi + top-up khi chuyen doi he thong
 
-alter table ls_summary_202611 add (top_up_201911 number);
+alter table ls_summary_202611 add (top_up_201910 number);
 
 update ls_summary_202611 a
-   set top_up_201911 =
-       (select top_up_201911
+   set top_up_201910 =
+       (select top_up_201910
           from admin_act.ls_summary_202610 b
          where a.policy_code = b.policy_code
            and a.item_id = b.item_id
@@ -1138,19 +1138,19 @@ commit;
 update ls_summary_202611 a
    set total_prem_paid =
        (Select totprem
-          from admin_act.list_dm_regularprem_201911_full b
+          from admin_act.list_dm_regularprem_201910_full b
          where a.policy_code = b.policy_id)
  where total_prem_paid = 0; -- 23926
 commit;
 
 update ls_summary_202611 a
-   set a.total_topup_paid = a.total_topup_paid + a.top_up_201911
- where top_up_201911 is not null; -- 14655
+   set a.total_topup_paid = a.total_topup_paid + a.top_up_201910
+ where top_up_201910 is not null; -- 14655
 commit;
 
 update ls_summary_202611 a
-   set a.total_prem_paid = a.total_prem_paid - a.top_up_201911
- where top_up_201911 is not null; -- 14655
+   set a.total_prem_paid = a.total_prem_paid - a.top_up_201910
+ where top_up_201910 is not null; -- 14655
 commit;
 
 ---- cap nhat SA_INDEX
@@ -1208,7 +1208,7 @@ select *
 update ls_summary_202611 a
    set a.fund_value = admin_act.get_tpav_amount(a.policy_id,
                                          'UV02',
-                                         TO_DATE('31102026', 'ddmmyyyy'),
+                                         TO_DATE('30112026', 'ddmmyyyy'),
                                          'ggebao.t_pav_chg_his')
 where a.master_indi = 1
    and a.fund_value is null
@@ -1218,11 +1218,11 @@ where a.master_indi = 1
 update ls_summary_202611 a
    set a.fund_value = nvl(admin_act.get_tpav_amount(a.policy_id,
                                          'VP01',
-                                         TO_DATE('31102026', 'ddmmyyyy'),
+                                         TO_DATE('30112026', 'ddmmyyyy'),
                                          'ggebao.t_pav_chg_his'),0) +
                       nvl(admin_act.get_tpav_amount(a.policy_id,
                                          'VP02',
-                                         TO_DATE('31102026', 'ddmmyyyy'),
+                                         TO_DATE('30112026', 'ddmmyyyy'),
                                          'ggebao.t_pav_chg_his'),0)
 where a.master_indi = 1
    and a.fund_value is null

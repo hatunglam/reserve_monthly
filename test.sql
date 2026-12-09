@@ -1,0 +1,1 @@
+drop table ls_summary_202611;
